@@ -708,7 +708,7 @@
     "kernel_d2K_verified": true,
     "kernel_dK_verified": true,
     "logistic_single_pole_exact": true,
-    "note_on_2612_09887_proof_credit": "Monotonicity gamma_A >= -eps and Eq. (3.9)/(3.14) are credited to Nagao & Suzuki (arXiv:2612.09887v2, Dec 2026); the upper bound gamma_A <= 1-eps, curvature bound |s d beta_eff/ds| <= beta_eff, logistic Cauchy-Schwarz bound under finite e_0^2, and 1-loop ceiling mu_unit = exp(-1/2) Lambda_L are explicit corollaries proved here.",
+    "note_on_2612_09887_proof_credit": "The lower bound gamma_A >= -eps is Theorem 1 of Nagao & Suzuki (arXiv:2612.09887v2, Dec 2026); the upper bound gamma_A <= 1 - eps follows in one line from its Eq. (3.9) (s sigma^2/(s+sigma^2)^2 <= s/(s+sigma^2)); the violation of spectral positivity by the large-N_f Pauli fixed point (item d) is Nagao & Suzuki's own result (arXiv:2612.09887v2, abstract and Eqs. (5.4)-(5.5)) and is NOT counted as a contribution of this work. Explicitly derived/quantified here as elementary corollaries and diagnostics are: the curvature bound |s d beta_eff/ds| <= beta_eff, the Cauchy-Schwarz logistic bound under finite e_0^2, and the 1-loop resummed unitarity-ceiling scale mu_unit = exp(-1/2) Lambda_L.",
     "note_on_gamma_A_eq_3_14": "Since s = Lambda^2, d ln(s D_T)/d ln s = (1/2) d ln(e_tau^2)/d ln Lambda = d ln(e_tau)/d ln Lambda = gamma_A (in D=4, eps=0).",
     "one_loop_b_s_coeff": "N_f / (12 * pi^2)",
     "pointwise_quarter_bound_dK_le_1_4": "(s - sigma2)**2/(4*(s + sigma2)**2)",
@@ -730,5 +730,5 @@
     "unitarity_ceiling_s_over_s_L": "exp(-1)"
   },
   "theorem": "T1",
-  "title": "Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli ghost obstruction"
+  "title": "Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli-term positivity check"
 }

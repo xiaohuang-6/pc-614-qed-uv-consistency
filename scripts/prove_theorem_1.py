@@ -1,11 +1,11 @@
-"""Theorem 1: Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli ghost obstruction.
+"""Theorem 1: Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli-term positivity check.
 
 Builds on Kallen (1952), Gell-Mann & Low (1954), and Nagao & Suzuki (arXiv:2612.09887v2, Dec 2026).
 Proves symbolically (SymPy) and certifies (80-dps python-flint Arb + mpmath):
   (a) Unconditional two-sided bounds on any unsubtracted positive-measure transverse propagator
       D_T(s) = Z/s + int_{0^+}^{inf} rho(sigma^2)/(s+sigma^2) d(sigma^2) (Z >= 0, rho >= 0):
         0 <= s d(e_eff^2)/ds <= e_eff^2(s) - Z <= e_eff^2(s),
-        -eps <= gamma_A(s) <= 1/2 - eps   (in D=4: 0 <= gamma_A(s) <= 1/2),
+        -eps <= gamma_A(s) <= 1 - eps   (in D=4: 0 <= gamma_A(s) <= 1),
         1 <= e_eff^2(s_2)/e_eff^2(s_1) <= s_2/s_1   for s_2 >= s_1 > 0,
         |s d(beta_eff)/ds| <= beta_eff(s),
         (-1)^n d^n D_T / ds^n >= 0   for all n >= 0 (Stieltjes complete monotonicity).
@@ -14,8 +14,9 @@ Proves symbolically (SymPy) and certifies (80-dps python-flint Arb + mpmath):
       saturated iff rho(sigma^2) = (e_0^2 - Z) delta(sigma^2 - M^2).
   (c) Exact 1-loop massive QED Uehling spectral integral & IR slope gamma_A(s) -> e_R^2 s/(60 pi^2 m^2),
       plus the resummed 1-loop unitarity-ceiling scale mu_unit = Lambda_L / sqrt(e) (alpha_eff = 3 pi / N_f).
-  (d) Explicit failure of positivity, Z >= 0, and Stieltjes monotonicity for the large-N_f Pauli-term
-      fixed-point propagator of arXiv:2612.09887 Eq. (5.4).
+  (d) Numerical evaluation of Nagao & Suzuki's own result (arXiv:2612.09887v2, abstract and
+      Eqs. (5.4)-(5.5)) that the large-N_f Pauli-term fixed-point propagator violates spectral
+      positivity (Z >= 0 and Stieltjes monotonicity); NOT claimed as a contribution of this work.
 """
 
 from __future__ import annotations
@@ -185,10 +186,13 @@ def prove_symbolic() -> dict[str, object]:
             "d ln(e_tau)/d ln Lambda = gamma_A (in D=4, eps=0)."
         ),
         "note_on_2612_09887_proof_credit": (
-            "Monotonicity gamma_A >= -eps and Eq. (3.9)/(3.14) are credited to Nagao & Suzuki "
-            "(arXiv:2612.09887v2, Dec 2026); the upper bound gamma_A <= 1-eps, curvature bound "
-            "|s d beta_eff/ds| <= beta_eff, logistic Cauchy-Schwarz bound under finite e_0^2, "
-            "and 1-loop ceiling mu_unit = exp(-1/2) Lambda_L are explicit corollaries proved here."
+            "The lower bound gamma_A >= -eps is Theorem 1 of Nagao & Suzuki (arXiv:2612.09887v2, Dec 2026); "
+            "the upper bound gamma_A <= 1 - eps follows in one line from its Eq. (3.9) (s sigma^2/(s+sigma^2)^2 <= s/(s+sigma^2)); "
+            "the violation of spectral positivity by the large-N_f Pauli fixed point (item d) is Nagao & Suzuki's own result "
+            "(arXiv:2612.09887v2, abstract and Eqs. (5.4)-(5.5)) and is NOT counted as a contribution of this work. "
+            "Explicitly derived/quantified here as elementary corollaries and diagnostics are: the curvature bound "
+            "|s d beta_eff/ds| <= beta_eff, the Cauchy-Schwarz logistic bound under finite e_0^2, and the 1-loop "
+            "resummed unitarity-ceiling scale mu_unit = exp(-1/2) Lambda_L."
         ),
     }
 
@@ -362,7 +366,7 @@ def main() -> None:
     num = certify_numerical()
     out = {
         "theorem": "T1",
-        "title": "Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli ghost obstruction",
+        "title": "Exact Kallen-Lehmann / GFERG effective-charge bounds and Pauli-term positivity check",
         "symbolic": sym,
         "numerical": num,
     }

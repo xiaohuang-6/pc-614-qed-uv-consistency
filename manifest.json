@@ -10,8 +10,8 @@
       "sha256": "66214da9557a9d95f502beba78ae2039a692940dddcf5853d64f6e066c8307b7"
     },
     "README.md": {
-      "bytes": 3233,
-      "sha256": "16785ae593ad860fdce8ab26bb01c737faea84da332e9c6077a934edc5f48f44"
+      "bytes": 3351,
+      "sha256": "f519e2056b9b36b0dbb5730d4086b4f0c9b3a1efa9d5120c2de92e48f2af942b"
     },
     "cpp/crosscheck.cpp": {
       "bytes": 14063,
@@ -26,8 +26,8 @@
       "sha256": "7b200a6057cb88768ea012207786575a5af6f65d883ae94d0521110fce5544b3"
     },
     "data/results_t1.json": {
-      "bytes": 29050,
-      "sha256": "b1a4cdf9d55418c068e92ea08d9002064033ab3b5f185bc41cad47f389e7b2ad"
+      "bytes": 29417,
+      "sha256": "58c2ff720469f21ee80df5b6e9d4dc967ac8c7baa69cdf69c4e8b07eaaba057b"
     },
     "data/results_t2.json": {
       "bytes": 10853,
@@ -46,12 +46,12 @@
       "sha256": "36d28b002a8a4cf42a1d7560a79bd281ed4cbce1be376190fefe2652cb28f76d"
     },
     "log.md": {
-      "bytes": 6859,
-      "sha256": "c1ec05af5a063a25105bc259925fdec577b49e979c658f632a06d99a888c80df"
+      "bytes": 7871,
+      "sha256": "b7a46d783d829eb407600f23e9125e5b1ec74a831d6fbfb790cce43865702c44"
     },
     "proof.md": {
-      "bytes": 18635,
-      "sha256": "06f90f55a0fc2ba55eba00ae35fe93b6cbd521714678d1deb783053cb6911a69"
+      "bytes": 25776,
+      "sha256": "0c96f4626e1aa1070e589fa281e172b8172bda3379bbe323933668c0610e2fa3"
     },
     "scripts/audit_literature.py": {
       "bytes": 13441,
@@ -70,8 +70,8 @@
       "sha256": "3bb89aafd56e854b64a850580e3085a29323385256175f0c7c9f82d06beea706"
     },
     "scripts/prove_theorem_1.py": {
-      "bytes": 20123,
-      "sha256": "d1cb408db4e34fcd216d8e848e754f611403d18a88bf2e4c3ef6c710b6a7d5ce"
+      "bytes": 20658,
+      "sha256": "a7d0304f6d3f6a7225272aa2f2bad2f9a49660048b2fe766f1c147d7c968fc05"
     },
     "scripts/prove_theorem_2.py": {
       "bytes": 19884,
@@ -94,12 +94,12 @@
       "sha256": "de01a8cfd2770f6c08ddc52b63197902ec3658aa99a92763c0691196f123d4a9"
     },
     "trace/events.jsonl": {
-      "bytes": 2639,
-      "sha256": "61caa50d8461036a69cee64a24ef8b2c8b5003ae920e72e917aef73ad84bc5a8"
+      "bytes": 3088,
+      "sha256": "29a64b3147fe1e72618a03e5b37a5800d60777f5c8e0f9c3fdb793d017ce0a14"
     },
     "verify.sh": {
-      "bytes": 384,
-      "sha256": "632b878237ed31499419648c10b694ff7e6abece85017e9c36bc99f79d92fecc"
+      "bytes": 466,
+      "sha256": "703cdb49e2a31925e5702b3b19c8ed2b132de28e356b3fce52ccc19a3a2902c7"
     }
   },
   "problem": "PC-614",
