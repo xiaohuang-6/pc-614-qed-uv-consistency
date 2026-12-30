@@ -148,9 +148,11 @@
       "A^4": "zeta3/72 + 107/10368"
     },
     "ddrs_eq8_prefactor_matches_14_over_45pi2": true,
-    "nested_Kc_ratio_to_1_over_Nf_Kc": "3 / (15/2) = 2/5 (2.5x closer to origin)",
+    "nested_Kc_ratio_to_1_over_Nf_Kc": "3 / (15/2) = 2/5 (from 2003.08397v2 abstract & obs. iii; NOT claimed as new)",
     "nested_sum_closed_form": "-(1/2) * [K/3 + (1 - K/3) * ln(1 - K/3)]",
+    "nested_sum_diff_vs_2003_08397_eq12": "-K**3/324 - K**2/36",
     "nested_sum_value_at_K3": "-1/2",
+    "note_on_2003_08397_credit": "The logarithmic branch cut (1/6)(K-3) ln(1 - K/3) = -(1/2)(1 - K/3) ln(1 - K/3), its finiteness at K = 3, and the comparison K = 3 < K = 15/2 are Dondi, Dunne, Reichert & Sannino's own results (arXiv:2003.08397v2, abstract, Eqs. (12)-(13), and observation (iii) on p. 4) and are NOT counted as new; S(K) differs from Eq. (12) only by elementary low-order polynomial terms. Because this cut comes from the closed set of nested diagrams only, Dondi et al. (Sec. I, p. 1) explicitly refrain from speculating on its physical content while the remaining diagrams are unknown.",
     "res_G1_at_15_2": "-1/(2*pi**2)",
     "res_I1_at_5_2": "7/(15*pi**2)",
     "res_I1_matches_7_over_15pi2": true

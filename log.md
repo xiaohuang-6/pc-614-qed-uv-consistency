@@ -19,7 +19,7 @@ Problem: `PC-614` (`PC-000614`), *Nonperturbative ultraviolet consistency of fou
   - `1205.2810` pp. 2-4 (Eqs. (1)-(11)).
   - `1206.1284` pp. 8, 10 (Eqs. (4.2)-(4.6), (4.14)-(4.20)).
   - `1006.2119` p. 3 (Eqs. (8)-(10), Fig. 1).
-  - `2003.08397` p. 2 (Eqs. (6)-(8)) and p. 3 (Fig. 1).
+  - `2003.08397` p. 2 (Eqs. (6)-(8)), p. 3 (Fig. 1), and p. 4 (Eqs. (11)-(13) & obs. (i)-(iv)).
 
 ## Caught & Documented Bugs / Misreads
 1. **Unrelated arXiv download deleted:** Initially fetched `arXiv:1709.02388` expecting a large-$N_f$ gauge paper; metadata revealed *Non-Abelian Supertubes*. Deleted immediately prior to extraction.
@@ -45,4 +45,8 @@ Problem: `PC-614` (`PC-000614`), *Nonperturbative ultraviolet consistency of fou
     - Fixed stale docstring comment in `scripts/prove_theorem_1.py` line 8 (`1/2 - eps` -> `1 - eps`, `[0, 1]` in `D=4`).
     - Added explicit table in `proof.md` naming, for each of `T1`–`T5` and the dynamic audit, exactly what is prior work (noting that the lower bound is Thm. 1 of `2612.09887v2` and the upper bound follows in one line from its Eq. (3.9)), what specific statement is new relative to the cited papers, and how it bears (and does not bear) on removing the UV regulator at nonzero charge (`PC-614`).
     - Added `BLIS_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`, and `FLINT_NUM_THREADS=1` to `verify.sh`.
+11. **Review repair (`iter105`, `#issuecomment-8218990955` by `Schuture`):**
+    - Visually rendered `2003.08397` p. 4 PNG and confirmed Eqs. (12)–(13) and observations (i)–(iv) plus Sec. I p. 1's disclaimer.
+    - Removed the nested-tail logarithm and `K=3` vs `K=15/2` comparison from all "new" lists (`proof.md` Theorem 4 item 4 & T4 row, `README.md`, `scripts/prove_theorem_4.py` docstring & `note_on_2003_08397_credit`, and the live issue Result/Claim), explicitly crediting `arXiv:2003.08397v2` (abstract, Eqs. (12)–(13), observation (iii)) and adding an exact SymPy identity check showing `S(K)` differs from Eq. (12) only by `-K^2/36 - K^3/324` (`n=2,3` terms; `-K/6` already regular).
+    - Removed the unsupported statement that the nested-only `K=3` cut undermines the `1/N_f` fixed-point argument from the T4 "Bearing" text (`proof.md` & live issue), noting faithfully that Dondi et al. (Sec. I, p. 1) explicitly refrain from speculating on its physical content while the remaining diagrams are unknown.
 

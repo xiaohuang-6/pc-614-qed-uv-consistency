@@ -20,9 +20,14 @@ Proves and certifies (SymPy + 80-dps Arb/mpmath):
       checking Holdom's printed prefactor 0.0117!
   (d) Exact simple-pole divergence of G_1(A) from Holdom Eq. (11), proving unitarity-bound
       violation of the fermion bilinear operator dimension Delta_{psi-bar psi} = 3 - gamma_m.
-  (e) Exact closed-form sum of Dondi et al. (2003.08397) Eq. (11) nested 1/N_f^2 asymptotic tail
-        S(K) = -(1/2) sum_{n=2}^inf (K/3)^n / (n(n-1)) = -(1/2) [K/3 + (1 - K/3) ln(1 - K/3)],
-      confirming radius of convergence shrinks by 5/2 (from K = 15/2 to K = 3).
+  (e) Numerical truncation cross-check of the nested 1/N_f^2 asymptotic series of Dondi et al.
+      (arXiv:2003.08397v2, abstract, Eqs. (11)-(13), and observation (iii) on p. 4):
+        S(K) = -(1/2) sum_{n=2}^inf (K/3)^n / (n(n-1)) = -(1/2) [K/3 + (1 - K/3) ln(1 - K/3)].
+      The logarithmic branch cut (1/6)(K-3) ln(1 - K/3) and the K = 3 vs K = 15/2 comparison
+      are Dondi et al.'s own results (NOT claimed as new); S(K) differs from their Eq. (12) (n>=4)
+      only by elementary low-order polynomial terms. Because this cut arises from the nested
+      diagrams alone, Dondi et al. (Sec. I, p. 1) explicitly refrain from speculating on its
+      physical content while the remaining diagrams are unknown.
 """
 
 from __future__ import annotations
@@ -117,15 +122,20 @@ def prove_symbolic() -> dict[str, object]:
         f"F1[4]={f1_bckr_coeffs[4]}",
     )
 
-    # 4. Exact closed-form sum of nested 1/N_f^2 tail (Dondi et al. 2003.08397 Eq. 11)
-    # S(y) = -(1/2) [y + (1-y) ln(1-y)]  with y = K/3
+    # 4. Cross-check of nested 1/N_f^2 asymptotic series (Dondi et al. 2003.08397v2, Eqs. (11)-(13) & obs. (iii))
+    # S(y) = -(1/2) [y + (1-y) ln(1-y)]  with y = K/3 (starts at n=2).
+    # Differs from Eq. (12) (starts at n=4) only by the elementary n=2, 3 terms -(1/2)(y^2/2 + y^3/6)
+    # and the regular linear term -y/2; the logarithm (1/6)(K-3) ln(1 - K/3) and K=3 vs K=15/2 are NOT new.
     S_closed = -R(1, 2) * (y + (1 - y) * sp.log(1 - y))
     ser = sp.series(S_closed, y, 0, 12).removeO()
     ser_poly = sp.Poly(ser, y)
     for n in range(0, 12):
         expected = R(0) if n < 2 else R(-1, 2 * n * (n - 1))
         require_true(ser_poly.coeff_monomial(y**n) == expected, f"Nested sum n={n} mismatch")
-    # Limit as y -> 1^- is -1/2 (finite value at branch cut K=3!)
+    S_n4_eq12 = R(1, 6) * (K - 3) * sp.log(1 - K / 3) - K / 6 + K**2 / 36 + K**3 / 324
+    diff_n2_n4 = sp.expand(S_closed.subs(y, K / 3) - S_n4_eq12)
+    require_true(sp.simplify(diff_n2_n4 - (-K**2 / 36 - K**3 / 324)) == 0, f"n2 vs n4 diff={diff_n2_n4}")
+    # Limit as y -> 1^- is -1/2 (finite value at branch cut K=3; known from 2003.08397v2 obs. (i))
     S_at_1 = sp.limit(S_closed, y, 1, dir="-")
     require_true(S_at_1 == R(-1, 2), f"S(1)={S_at_1}")
 
@@ -136,8 +146,17 @@ def prove_symbolic() -> dict[str, object]:
         "res_G1_at_15_2": str(res_G1),
         "F1_taylor_from_BCKR_5loop": {f"A^{k}": str(v) for k, v in f1_bckr_coeffs.items()},
         "nested_sum_closed_form": "-(1/2) * [K/3 + (1 - K/3) * ln(1 - K/3)]",
+        "nested_sum_diff_vs_2003_08397_eq12": str(diff_n2_n4),
         "nested_sum_value_at_K3": str(S_at_1),
-        "nested_Kc_ratio_to_1_over_Nf_Kc": "3 / (15/2) = 2/5 (2.5x closer to origin)",
+        "nested_Kc_ratio_to_1_over_Nf_Kc": "3 / (15/2) = 2/5 (from 2003.08397v2 abstract & obs. iii; NOT claimed as new)",
+        "note_on_2003_08397_credit": (
+            "The logarithmic branch cut (1/6)(K-3) ln(1 - K/3) = -(1/2)(1 - K/3) ln(1 - K/3), its finiteness "
+            "at K = 3, and the comparison K = 3 < K = 15/2 are Dondi, Dunne, Reichert & Sannino's own results "
+            "(arXiv:2003.08397v2, abstract, Eqs. (12)-(13), and observation (iii) on p. 4) and are NOT counted "
+            "as new; S(K) differs from Eq. (12) only by elementary low-order polynomial terms. Because this cut "
+            "comes from the closed set of nested diagrams only, Dondi et al. (Sec. I, p. 1) explicitly refrain "
+            "from speculating on its physical content while the remaining diagrams are unknown."
+        ),
     }
 
 
