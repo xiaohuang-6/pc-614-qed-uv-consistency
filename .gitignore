@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pdf
+*.tex
+*.so
+*.o
+.DS_Store

@@ -1,0 +1,257 @@
+{
+  "card_last_checked": "2026-12-05",
+  "checked_by_calculation": [
+    {
+      "abs_diff": 50.16143536,
+      "abs_tolerance": 1.0,
+      "audit_type": "checked_by_calculation",
+      "claim": "1-loop pure-electron QED Landau pole log10(Lambda_L / GeV)",
+      "computed_value": 277.161435362,
+      "discrepancy_flagged": true,
+      "id": "AUD-01",
+      "location": "p. 1, Sec. I (rendered PNG inspected)",
+      "note": "1-loop formula m_e exp(3 pi / (2 alpha)) yields 10^277.16 GeV (2-loop: 10^267.44 GeV); printed 10^227 GeV differs by ~50.2 decades (likely digit transposition 227 vs 277).",
+      "printed_value": 227.0,
+      "rel_diff": 0.2209754862,
+      "signed_diff": 50.16143536,
+      "source": "arXiv:hep-th/9712244v1 (Gockeler et al. 1998, PRL 80, 4119)"
+    },
+    {
+      "abs_diff": 0.8385646384,
+      "abs_tolerance": 8.0,
+      "audit_type": "checked_by_calculation",
+      "claim": "Maximal UV scale log10(Lambda_max^{m_Lambda=0} / GeV) = 278 +/- 8",
+      "computed_value": 277.161435362,
+      "discrepancy_flagged": false,
+      "id": "AUD-02",
+      "location": "p. 4, col. 1 (rendered PNG inspected)",
+      "note": "Consistent with the 1-loop baseline within the stated regulator-dependence band +/-8.",
+      "printed_value": 278.0,
+      "rel_diff": 0.003016419563,
+      "signed_diff": -0.8385646384,
+      "source": "arXiv:hep-ph/0405183v1 (Gies & Jaeckel 2004, PRL 93, 110405; card source 2)"
+    },
+    {
+      "abs_diff": 0.0,
+      "abs_tolerance": 1e-12,
+      "audit_type": "checked_by_calculation",
+      "claim": "Strong-coupling limit lim_{e^2->inf} I(e^2) = 1/2",
+      "computed_value": 0.5,
+      "discrepancy_flagged": false,
+      "id": "AUD-03",
+      "location": "p. 2, Eq. (8) (300-dpi cropped PNG inspected)",
+      "note": "Exact analytic proof via Mellin identity int_0^inf s^2 K_2(2 sqrt(s)) ds = 3 and Li_2(1) = pi^2/6.",
+      "printed_value": 0.5,
+      "rel_diff": 0.0,
+      "signed_diff": 0.0,
+      "source": "arXiv:hep-ph/0405183v1 (Gies & Jaeckel 2004; card source 2)"
+    },
+    {
+      "abs_diff": 0.0005274652142,
+      "abs_tolerance": 0.005,
+      "audit_type": "checked_by_calculation",
+      "claim": "Quenched DSE critical coupling e_{cr;qDSE}^2 = 4 pi^2 / 3",
+      "computed_value": 13.1594725348,
+      "discrepancy_flagged": false,
+      "id": "AUD-04",
+      "location": "p. 3, col. 2",
+      "note": "Matches Miransky (1985) alpha_c = pi/3 => e_c^2 = 4 pi^2 / 3 = 13.15947253.",
+      "printed_value": 13.16,
+      "rel_diff": 4.008094333e-05,
+      "signed_diff": -0.0005274652142,
+      "source": "arXiv:hep-ph/0405183v1 (Gies & Jaeckel 2004; card source 2)"
+    },
+    {
+      "abs_diff": 0.004070386517,
+      "abs_tolerance": 0.01,
+      "audit_type": "checked_by_calculation",
+      "claim": "Crossover scale Lambda_c = 46329 * m_e (GeV)",
+      "computed_value": 23.6740703865,
+      "discrepancy_flagged": false,
+      "id": "AUD-05",
+      "location": "p. 10, Eq. (20)",
+      "note": "Matches 46329 * 0.00051099895069 GeV = 23.67407 GeV within rounding.",
+      "printed_value": 23.67,
+      "rel_diff": 0.0001719639424,
+      "signed_diff": 0.004070386517,
+      "source": "arXiv:2005.07586v3 (Gies & Ziebell 2020, EPJC 80, 607; card source 3)"
+    },
+    {
+      "abs_diff": 1.230444304,
+      "abs_tolerance": 0.5,
+      "audit_type": "checked_by_calculation",
+      "claim": "SM U(1)_Y Landau pole scale log10(Lambda_{max,SM} / GeV)",
+      "computed_value": 41.2304443039,
+      "discrepancy_flagged": true,
+      "id": "AUD-06",
+      "location": "p. 1, Sec. I",
+      "note": "Pure 1-loop U(1)_Y with b_Y=41/6 and PDG 2024 sin^2(theta_W)=0.23129 gives 10^41.23 GeV; differs by ~1.2 decades from quoted ~10^40 GeV (scheme/input/2-loop sensitivity).",
+      "printed_value": 40.0,
+      "rel_diff": 0.0307611076,
+      "signed_diff": 1.230444304,
+      "source": "arXiv:2005.07586v3 (Gies & Ziebell 2020; card source 3)"
+    },
+    {
+      "abs_diff": 1,
+      "abs_tolerance": 0,
+      "audit_type": "checked_by_calculation",
+      "claim": "Literature freshness relative to PC-614 card Last checked: 2026-12-05",
+      "computed_value": "v1=2026-12-06 (+1d), v2=2026-12-24 (+19d)",
+      "discrepancy_flagged": true,
+      "id": "AUD-07",
+      "location": "arXiv submission history & p. 1, Abstract (PNGs p. 22-24 inspected)",
+      "note": "Major post-check-date development: v1 appeared 1 day after PC-614's 2026-12-05 check and v2 arrived 2026-12-24, proving GFERG beta_e = gamma_A e >= 0 without truncation on unitary trajectories in D=4 (and showing the large-N_f Pauli fixed point violates spectral positivity).",
+      "printed_value": "2026-12-05",
+      "rel_diff": null,
+      "signed_diff": 1,
+      "source": "arXiv:2612.09887v1/v2 (Nagao & Suzuki, KYUSHU-HET-396, Dec 2026)"
+    },
+    {
+      "abs_diff": 2.159850974e-07,
+      "abs_tolerance": 1e-07,
+      "audit_type": "checked_by_calculation",
+      "claim": "D=4 free-fermion GFERG coefficient C_0(0) = 1 / (24 pi^2)",
+      "computed_value": 0.0042217159851,
+      "discrepancy_flagged": true,
+      "id": "AUD-08",
+      "location": "p. 12, Table 1 (rendered PNG inspected)",
+      "note": "Printed numerical quadrature 0.0042215 sits 2.16e-7 (5.1e-5 relative) below exact 1/(24 pi^2).",
+      "printed_value": 0.0042215,
+      "rel_diff": 5.116311676e-05,
+      "signed_diff": 2.159850974e-07,
+      "source": "arXiv:2611.19778v2 (Nagao & Suzuki, Nov 2026)"
+    },
+    {
+      "abs_diff": 0.04635061182,
+      "abs_tolerance": 0.1,
+      "audit_type": "checked_by_calculation",
+      "claim": "Large-N_f Pauli fixed point kappa_tilde_*^2 = -2 / C_2(0)",
+      "computed_value": 307.446350612,
+      "discrepancy_flagged": false,
+      "id": "AUD-09",
+      "location": "p. 13 / p. 23 (rendered PNGs inspected)",
+      "note": "From printed C_2(0) = -0.0065052, -2/C_2(0) = 307.44635 (consistent with 307.4 and rounded 307).",
+      "printed_value": 307.4,
+      "rel_diff": 0.000150782732,
+      "signed_diff": 0.04635061182,
+      "source": "arXiv:2611.19778v2 Eq. (3.4) & arXiv:2612.09887v2 Eq. (5.2)"
+    },
+    {
+      "abs_diff": 0.00210543858,
+      "abs_tolerance": 0.005,
+      "audit_type": "checked_by_calculation",
+      "claim": "5-loop MS-bar QED beta_5 (N_f=1, A = alpha/(4 pi))",
+      "computed_value": 1506.01789456,
+      "discrepancy_flagged": false,
+      "id": "AUD-10",
+      "location": "p. 8 / p. 3 (rendered PNGs inspected)",
+      "note": "Exact SymPy match between Kataev-Larin Eq. (2)->(7) and BCKR Eq. (4.8); evaluates to 1506.01789.",
+      "printed_value": 1506.02,
+      "rel_diff": 1.39801502e-06,
+      "signed_diff": -0.00210543858,
+      "source": "arXiv:1206.1284v2 Eq. (4.9) vs arXiv:1205.2810v2 Eq. (7)"
+    },
+    {
+      "abs_diff": 7.832178178e-05,
+      "abs_tolerance": 0.0001,
+      "audit_type": "checked_by_calculation",
+      "claim": "Subtracted PV constant C_0 near A = 15/2 in F_1(A)",
+      "computed_value": 0.305521678218,
+      "discrepancy_flagged": false,
+      "id": "AUD-11",
+      "location": "p. 3, Eq. (8) (rendered PNG inspected)",
+      "note": "High-precision subtracted quadrature yields C_0 = 0.305521678218 (cross-checked by two independent integration partitions).",
+      "printed_value": 0.3056,
+      "rel_diff": 0.0002562885529,
+      "signed_diff": -7.832178178e-05,
+      "source": "arXiv:1006.2119v4 (Holdom 2010, PLB 694, 74)"
+    },
+    {
+      "abs_diff": 1.808997659e-05,
+      "abs_tolerance": 0.0001,
+      "audit_type": "checked_by_calculation",
+      "claim": "Exponential zero-splitting prefactor (15/2) exp(-15 pi^2 C_0 / 7)",
+      "computed_value": 0.0117180899766,
+      "discrepancy_flagged": false,
+      "id": "AUD-12",
+      "location": "p. 3, Eq. (9) (rendered PNG inspected)",
+      "note": "Exact evaluation from C_0 gives 0.011718089976.",
+      "printed_value": 0.0117,
+      "rel_diff": 0.001546151846,
+      "signed_diff": 1.808997659e-05,
+      "source": "arXiv:1006.2119v4 (Holdom 2010, PLB 694, 74)"
+    }
+  ],
+  "flagged_ids": [
+    "AUD-01",
+    "AUD-06",
+    "AUD-07",
+    "AUD-08"
+  ],
+  "manual_reading_only": [
+    {
+      "inspected_note": "Verified Problem 14(c): 'Inconsistency of QED \u2014 Prove that QED is not a consistent theory.'",
+      "role": "card source 1 (posed)",
+      "source": "https://en.wikipedia.org/w/index.php?title=Simon_problems"
+    },
+    {
+      "inspected_note": "Antoniou & Thebault, 'Theories Without Models: Uncontrolled Idealizations in Particle Physics' (v2 21 Nov 2024).",
+      "role": "card source 4 (survey; Synthese Dec 2024)",
+      "source": "doi:10.1007/s11229-024-04826-2 / arXiv:2312.08045v2"
+    },
+    {
+      "inspected_note": "Fermionic fixed-point structure of asymptotically safe QED with a Pauli term; transcritical bifurcations for N_f > 1.",
+      "role": "2024 literature",
+      "source": "arXiv:2403.02980v1 (Gies & Tam 2024, EPJC 84, 477)"
+    },
+    {
+      "inspected_note": "GFERG flow in 4D gauged NJL model; merging point e_c^2 ~= 16.8 has gamma_A > 0, so no fixed point with e^2 != 0.",
+      "role": "2026 literature",
+      "source": "arXiv:2611.00559v1 (Nagao & Suzuki, 31 Oct 2026)"
+    },
+    {
+      "inspected_note": "Gauge-invariant nonperturbative Wilson action in QED II (companion foundation to 2611.00559, 2611.19778, 2612.09887).",
+      "role": "2026 literature",
+      "source": "arXiv:2610.19485v2 (Nagao & Suzuki, 14 Oct / 13 Dec 2026)"
+    },
+    {
+      "inspected_note": "Marginal triviality of 4D Ising and phi_4^4; does not extend directly to spinor-gauge QED_4.",
+      "role": "rigorous triviality benchmark",
+      "source": "arXiv:1912.07973v4 (Aizenman & Duminil-Copin, Annals Math. 194, 2021)"
+    },
+    {
+      "inspected_note": "N_f=4 lattice GNJL at G^2=1/4 shows p=1.00(8) logarithmic triviality distinct from phi^4 scaling.",
+      "role": "lattice QED/GNJL evidence",
+      "source": "arXiv:hep-lat/0009029v2 & hep-lat/0112009v1 (Kim, Kogut & Lombardo 2001-2002)"
+    },
+    {
+      "inspected_note": "p. 2 Eq. (6)-(8) and p. 3 Fig. 1 rendered PNGs inspected; nested 1/N_f^2 branch cut at K=3 and UV renormalons at t=3,6,9,...",
+      "role": "large-N_f nested & renormalon analysis",
+      "source": "arXiv:2003.08397v2 (Dondi, Dunne, Reichert & Sannino, PRD 2020)"
+    },
+    {
+      "inspected_note": "Downloaded outside repo; documents ongoing debate over whether 1/N_f singularities imply a UV fixed point.",
+      "role": "large-N_f controversy",
+      "source": "arXiv:1905.08709 & arXiv:1909.08636 (Alanne, Blasi & Dondi 2019 & comment)"
+    },
+    {
+      "inspected_note": "Downloaded outside repo; 1/N_f^2 critical exponents for QED.",
+      "role": "large-N_f foundation",
+      "source": "arXiv:hep-ph/9602214 (Gracey 1996, PLB 373, 178)"
+    },
+    {
+      "inspected_note": "Downloaded outside repo; background on large-N_f conformal window 2.0.",
+      "role": "large-N_f gauge-Yukawa",
+      "source": "arXiv:1803.09770 (Antipin, Dondi, Sannino et al. 2018)"
+    },
+    {
+      "inspected_note": "Downloaded outside repo; logarithmic triviality of compact QED coupled to four-Fermi interaction.",
+      "role": "compact QED+4-fermi lattice",
+      "source": "arXiv:hep-lat/0501003 (Kogut & Strouthos 2005)"
+    }
+  ],
+  "n_checked_by_calculation": 12,
+  "n_flagged": 4,
+  "n_manual_reading_only": 12,
+  "problem": "PC-614"
+}
